@@ -1,7 +1,11 @@
 # Wired unibody smoke-test builds (no dongle / no BLE split).
+# artifact-name avoids ugly auto names like quark-nice_nano__zmk-zmk.uf2
+# (board "nice_nano//zmk" → slashes become "_", then CI appends another "-zmk").
 ---
 include:
   - board: nice_nano//zmk
     shield: quark
+    artifact-name: quark
   - board: nice_nano//zmk
     shield: settings_reset
+    artifact-name: settings_reset
