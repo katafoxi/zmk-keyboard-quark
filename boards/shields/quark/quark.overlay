@@ -94,5 +94,12 @@
 
         /* 800 = slower and more precise, 1200 = faster */
         cpi = <800>;
+
+        /*
+         * Module is mounted such that sensor +X is opposite screen +X.
+         * Vertical (+Y) matches; only horizontal needs flipping.
+         * SPI pinout itself matches qwark.kicad_sch (SCK/MOSI/MISO/nCS/MOTION).
+         */
+        invert-x;
     };
 };

@@ -4,11 +4,14 @@ if SHIELD_QUARK
     config ZMK_KEYBOARD_NAME
         default "quark"
 
-    # Wired unibody smoke-test build: no dongle / no split.
+    # Wired unibody: no dongle / no split / USB HID.
     config ZMK_SPLIT
         default n
 
     config ZMK_USB
         default y
+
+    config ZMK_BLE
+        default n
 
 endif

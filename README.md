@@ -5,15 +5,14 @@
 [zmk-keyboard-lark](https://github.com/katafoxi/zmk-keyboard-lark), пины и
 матрица переделаны под `scheme/qwark/qwark.kicad_sch`.
 
-## Ветка `wired-usb` (сейчас)
+## Ветка `wired-usb-trackball` (сейчас)
 
-Временная **проводная** прошивка без донгла и без BLE-split: nice!nano
-внутри клавиатуры сам отдаёт HID по USB. Нужна, чтобы проверить матрицу и
-трекбол, пока не заработает связка с донглом (ветка `main`).
+Проводная прошивка **без BLE**, **с трекболом**: USB HID + PMW3389.
+Горизонталь сенсора инвертирована в DT (`invert-x`); вертикаль без изменений.
 
 | Шилд | Что это | Роль |
 |---|---|---|
-| `quark` | nice!nano v2 внутри клавиатуры | USB HID (unibody, без split) |
+| `quark` | nice!nano v2 внутри клавиатуры | USB HID + trackball (`CONFIG_ZMK_BLE=n`) |
 
 ## Сборка
 
@@ -96,8 +95,9 @@ PMW3389 и PMW3360 регистрово совместимы, драйвер и�
 
 - SPI: `&spi1`, `nordic,nrf-spim`, `spi-max-frequency = <2000000>`
 - `cpi = <800>` — 800 медленнее и точнее, 1200 быстрее
-- в этой ветке listener локальный: `&trackball_listener` → `device = <&trackball>`
-  в `quark.overlay` (без input-split / донгла)
+- listener локальный: `&trackball_listener` → `device = <&trackball>`
+- `invert-x` — горизонталь зеркальная относительно экрана; вертикаль ок
+- SPI пины сверены со схемой (SCK/MOSI/MISO/nCS/MOTION) — ошибок в разводке нет
 
 ## Что пока не сделано
 
