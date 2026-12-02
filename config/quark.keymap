@@ -1,20 +1,10 @@
 /*
- * quark - minimal placeholder keymap.
+ * quark - minimal placeholder keymap (wired unibody branch).
  *
- * There is no "real" layout yet: this file only exists so that the firmware
- * builds and so that every matrix cell can be verified.
+ * Plug the keyboard nice!nano into the PC with a USB cable. Each matrix cell
+ * has a distinct keycode so you can verify the wiring.
  *
- * Key order comes from the transform in boards/shields/quark/quark.dtsi and is
- * switch-major: each group of 5 bindings below is one five-position switch
- * (positions 1..5 = schematic rows 1..5), the last line is the four push
- * buttons (SW11..SW14, schematic row 6). See README.md for the full table.
- *
- * Every position has a distinct keycode, so pressing a switch position tells
- * you exactly which matrix cell fired.
- *
- * Trackball: the shared &trackball_listener (enabled on the dongle) forwards
- * raw PMW3389 movement to HID. No input-processors needed for a smoke test;
- * add e.g. &zip_xy_scaler later if you want speed tweaks.
+ * Trackball events go straight to HID via &trackball_listener in quark.overlay.
  */
 
 #include <behaviors.dtsi>

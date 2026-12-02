@@ -5,27 +5,26 @@
 [zmk-keyboard-lark](https://github.com/katafoxi/zmk-keyboard-lark), пины и
 матрица переделаны под `scheme/qwark/qwark.kicad_sch`.
 
-## Архитектура
+## Ветка `wired-usb` (сейчас)
+
+Временная **проводная** прошивка без донгла и без BLE-split: nice!nano
+внутри клавиатуры сам отдаёт HID по USB. Нужна, чтобы проверить матрицу и
+трекбол, пока не заработает связка с донглом (ветка `main`).
 
 | Шилд | Что это | Роль |
 |---|---|---|
-| `quark` | nice!nano v2 внутри клавиатуры | BLE **периферия** |
-| `quark_dongle` | nice!nano v2, воткнут в ПК по USB | BLE **central** («мастер»), HID для ПК |
-
-Клавиатура ничего не знает про ПК: она отправляет нажатия и события трекбола
-донглу по BLE, а донгл отдаёт всё в компьютер по USB (и умеет BLE-профили).
+| `quark` | nice!nano v2 внутри клавиатуры | USB HID (unibody, без split) |
 
 ## Сборка
 
-`build.yaml` собирает три прошивки через GitHub Actions
-(`zmkfirmware/zmk/.github/workflows/build-user-config.yml`):
+`build.yaml` собирает через GitHub Actions:
 
-- `quark_dongle` — для донгла
-- `quark` — для клавиатуры
-- `settings_reset` — сброс настроек BT
+- `quark` — проводная прошивка клавиатуры
+- `settings_reset` — сброс настроек (на всякий случай)
 
-Порядок прошивки: сначала `settings_reset.uf2` на **обе** платы, затем
-`quark_dongle.uf2` на донгл и `quark.uf2` на клавиатуру.
+Порядок: при желании `settings_reset.uf2`, затем `quark.uf2` на контроллер
+**внутри клавиатуры**. Подключи его к ПК кабелем — должен появиться как
+клавиатура `quark`. Донгл для этой ветки не нужен.
 
 ## Пины (из схемы)
 
@@ -95,14 +94,10 @@
 PMW3389 и PMW3360 регистрово совместимы, драйвер использует базовый режим
 без загрузки SROM, поэтому подходит и для 3389.
 
-- SPI: `&spi1`, `nordic,nrf-spim`, mode 3, `spi-max-frequency = <2000000>`
+- SPI: `&spi1`, `nordic,nrf-spim`, `spi-max-frequency = <2000000>`
 - `cpi = <800>` — 800 медленнее и точнее, 1200 быстрее
-- события трекбола идут по split-линку: на клавиатуре `&trackball_split`
-  получает `device = <&trackball>`, на донгле `&trackball_listener`
-  включён (`status = "okay"`), сама нода лежит в `quark.dtsi`
-- listener на донгле сам отдаёт движение в HID; процессоры в keymap не нужны
-  для smoke-теста. Для скорости/скролла позже: `#include <input/processors.dtsi>`
-  и например `&zip_xy_scaler` / `&zip_xy_to_scroll_mapper` на `&trackball_listener`
+- в этой ветке listener локальный: `&trackball_listener` → `device = <&trackball>`
+  в `quark.overlay` (без input-split / донгла)
 
 ## Что пока не сделано
 

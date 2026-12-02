@@ -2,7 +2,7 @@ file_format: "1"
 id: quark
 name: quark
 type: shield
-url: https://github.com/katafoxi/zmk-keyboard-lark
+url: https://github.com/katafoxi/zmk-keyboard-quark
 requires:
   - pro_micro
 exposes:
@@ -10,5 +10,3 @@ exposes:
 features:
   - keys
   - pointer
-siblings:
-  - quark_dongle

@@ -1,5 +1,5 @@
 /*
- * quark - shared definitions for the keyboard half and its USB dongle.
+ * quark - shared layout / matrix transform (wired unibody branch).
  *
  * Pinout taken from scheme/qwark/qwark.kicad_sch:
  *
@@ -42,30 +42,5 @@
         compatible = "zmk,physical-layout";
         display-name = "Default Layout";
         transform = <&default_transform>;
-    };
-
-    /*
-     * The trackball sits next to the controller on the keyboard half.
-     * Its events are forwarded over the split link and consumed by the
-     * dongle (which owns the HID endpoint for the PC).
-     *
-     * Listener is nested under the input-split (ZMK pointing docs) and
-     * disabled by default so the shared keymap can reference it on both
-     * halves; the dongle overlay enables it.
-     */
-    split_inputs {
-        #address-cells = <1>;
-        #size-cells = <0>;
-
-        trackball_split: trackball_split@0 {
-            compatible = "zmk,input-split";
-            reg = <0>;
-
-            trackball_listener: trackball_listener {
-                compatible = "zmk,input-listener";
-                status = "disabled";
-                device = <&trackball_split>;
-            };
-        };
     };
 };

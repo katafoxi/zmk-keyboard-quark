@@ -1,8 +1,6 @@
-# This file generates the GitHub Actions matrix.
+# Wired unibody smoke-test builds (no dongle / no BLE split).
 ---
 include:
-  - board: nice_nano//zmk
-    shield: quark_dongle
   - board: nice_nano//zmk
     shield: quark
   - board: nice_nano//zmk

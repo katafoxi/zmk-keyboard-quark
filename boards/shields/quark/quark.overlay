@@ -1,5 +1,6 @@
 /*
- * quark.overlay - the keyboard itself: one nice!nano, BLE peripheral.
+ * quark.overlay - wired unibody: one nice!nano, USB HID to the PC.
+ * No dongle / no BLE split. Plug the keyboard controller in with a cable.
  */
 
 #include "quark.dtsi"
@@ -39,6 +40,12 @@
             , <&gpio1 0  GPIO_ACTIVE_HIGH> /* col_09 - U2 pin 9  */
             , <&gpio0 24 GPIO_ACTIVE_HIGH> /* col_10 - U2 pin 8  */
             ;
+    };
+
+    /* Local trackball listener (unibody — no input-split / dongle). */
+    trackball_listener: trackball_listener {
+        compatible = "zmk,input-listener";
+        device = <&trackball>;
     };
 };
 
@@ -88,8 +95,4 @@
         /* 800 = slower and more precise, 1200 = faster */
         cpi = <800>;
     };
-};
-
-&trackball_split {
-    device = <&trackball>;
 };
