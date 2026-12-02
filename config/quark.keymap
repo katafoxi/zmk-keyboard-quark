@@ -11,19 +11,14 @@
  *
  * Every position has a distinct keycode, so pressing a switch position tells
  * you exactly which matrix cell fired.
+ *
+ * Trackball: the shared &trackball_listener (enabled on the dongle) forwards
+ * raw PMW3389 movement to HID. No input-processors needed for a smoke test;
+ * add e.g. &zip_xy_scaler later if you want speed tweaks.
  */
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
-
-/*
- * Trackball: raw PMW3389 movement forwarded from the keyboard half,
- * consumed by the dongle and turned into pointer movement.
- * Add `&msc` to the list (or a layer-aware processor) when you want scrolling.
- */
-&trackball_listener {
-    input-processors = <&mmv>;
-};
 
 / {
     keymap {

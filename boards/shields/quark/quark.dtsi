@@ -1,14 +1,14 @@
 /*
  * quark - shared definitions for the keyboard half and its USB dongle.
  *
- * Everything here is taken 1:1 from scheme/qwark/qwark.kicad_sch:
+ * Pinout taken from scheme/qwark/qwark.kicad_sch:
  *
  *   rows (kscan row 0..5)  -> schematic row1..row6 -> nice_nano pins 14,15,16,17,18,19
  *   cols (kscan col 0..7)  -> schematic col_01..04, col_07..10 -> pins 7,6,5,2,11,10,9,8
  *
  * Matrix is 8 columns x 6 rows with 44 populated cells:
  *   - 8 five-position switches (SW1..SW4, SW7..SW10), one per column,
- *     positions 1..5 connected to rows 1..5 (no diodes)
+ *     positions 1..5 connected to rows 1..5 (with diodes on the schematic)
  *   - 4 push buttons (SW11..SW14) with diodes D1..D4 on row 6, cols 1..4
  *   - SW15 is placed on the schematic but completely unconnected -> not used
  */
@@ -48,6 +48,10 @@
      * The trackball sits next to the controller on the keyboard half.
      * Its events are forwarded over the split link and consumed by the
      * dongle (which owns the HID endpoint for the PC).
+     *
+     * Listener is nested under the input-split (ZMK pointing docs) and
+     * disabled by default so the shared keymap can reference it on both
+     * halves; the dongle overlay enables it.
      */
     split_inputs {
         #address-cells = <1>;
@@ -56,12 +60,12 @@
         trackball_split: trackball_split@0 {
             compatible = "zmk,input-split";
             reg = <0>;
-        };
-    };
 
-    trackball_listener: trackball_listener {
-        compatible = "zmk,input-listener";
-        status = "disabled";
-        device = <&trackball_split>;
+            trackball_listener: trackball_listener {
+                compatible = "zmk,input-listener";
+                status = "disabled";
+                device = <&trackball_split>;
+            };
+        };
     };
 };
