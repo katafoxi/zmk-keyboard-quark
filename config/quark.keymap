@@ -1,30 +1,156 @@
 /*
- * quark - minimal placeholder keymap (wired unibody branch).
+ * quark keymap — QWERTY on 4 columns/hand, missing cols via combos (lark-inspired).
  *
- * Plug the keyboard nice!nano into the PC with a USB cable. Each matrix cell
- * has a distinct keycode so you can verify the wiring.
+ * Physical columns (pinky → index), each 5-way switch uses 4 directions:
+ *   pos0 number | pos1 Q-row | pos2 home | pos3 Z-row | pos4 unused
  *
- * Trackball events go straight to HID via &trackball_listener in quark.overlay.
+ * Left switches:  SW4 SW3 SW2 SW1  (keys 15-19, 10-14, 5-9, 0-4)
+ * Right switches: SW10 SW9 SW8 SW7 (keys 20-24, 25-29, 30-34, 35-39)
+ * Thumbs:         SW11..SW14       (keys 40-43)
+ *
+ * Combos (lark reference):
+ *   ESC=1+2  `=Q+W  Win=A+S  Tab=Z+X
+ *   5=3+4    T=E+R  G=D+F    B=C+V
+ *   Right mirror: 6=7+8  Y=U+I  H=J+K  N=M+,
+ *                 Del=9+0  '=O+P  App=L+;  \=.+/
  */
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 
+&mt {
+    flavor = "tap-preferred";
+    tapping-term-ms = <300>;
+};
+
+&lt {
+    flavor = "balanced";
+    tapping-term-ms = <150>;
+};
+
 / {
+    combos {
+        compatible = "zmk,combos";
+        timeout-ms = <60>;
+
+        /* —— left outer column (lark ESC/`/Win/Tab) —— */
+        combo_esc {
+            key-positions = <15 10>; /* 1+2 */
+            bindings = <&kp ESC>;
+        };
+        combo_grave {
+            key-positions = <16 11>; /* Q+W */
+            bindings = <&kp GRAVE>;
+        };
+        combo_lwin {
+            key-positions = <17 12>; /* A+S */
+            bindings = <&kp LWIN>;
+        };
+        combo_tab {
+            key-positions = <18 13>; /* Z+X */
+            bindings = <&kp TAB>;
+        };
+
+        /* —— left inner column TGB + 5 —— */
+        combo_n5 {
+            key-positions = <5 0>; /* 3+4 */
+            bindings = <&kp N5>;
+        };
+        combo_t {
+            key-positions = <6 1>; /* E+R */
+            bindings = <&kp T>;
+        };
+        combo_g {
+            key-positions = <7 2>; /* D+F */
+            bindings = <&kp G>;
+        };
+        combo_b {
+            key-positions = <8 3>; /* C+V */
+            bindings = <&kp B>;
+        };
+
+        /* —— right inner column YHN + 6 —— */
+        combo_n6 {
+            key-positions = <20 25>; /* 7+8 */
+            bindings = <&kp N6>;
+        };
+        combo_y {
+            key-positions = <21 26>; /* U+I */
+            bindings = <&kp Y>;
+        };
+        combo_h {
+            key-positions = <22 27>; /* J+K */
+            bindings = <&kp H>;
+        };
+        combo_n {
+            key-positions = <23 28>; /* M+, */
+            bindings = <&kp N>;
+        };
+
+        /* —— right outer column (lark edge) —— */
+        combo_del {
+            key-positions = <30 35>; /* 9+0 */
+            bindings = <&kp DEL>;
+        };
+        combo_sqt {
+            key-positions = <31 36>; /* O+P */
+            bindings = <&kp SQT>;
+        };
+        combo_app {
+            key-positions = <32 37>; /* L+; */
+            bindings = <&kp K_APP>;
+        };
+        combo_bslh {
+            key-positions = <33 38>; /* .+ / */
+            bindings = <&kp BSLH>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
+        /* Layer 0 — base */
         layer_0 {
             bindings = <
-                &kp A      &kp B      &kp C      &kp D      &kp E      /* SW1  */
-                &kp F      &kp G      &kp H      &kp I      &kp J      /* SW2  */
-                &kp K      &kp L      &kp M      &kp N      &kp O      /* SW3  */
-                &kp P      &kp Q      &kp R      &kp S      &kp T      /* SW4  */
-                &kp U      &kp V      &kp W      &kp X      &kp Y      /* SW10 */
-                &kp Z      &kp N1     &kp N2     &kp N3     &kp N4     /* SW9  */
-                &kp N5     &kp N6     &kp N7     &kp N8     &kp N9     /* SW8  */
-                &kp N0     &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT   /* SW7  */
-                &kp SPACE  &kp ENTER  &kp BSPC   &kp TAB                /* SW11..SW14 */
+                /* SW1  index  R:  4  R  F  V  - */
+                &kp N4     &kp R      &kp F      &kp V      &none
+                /* SW2  middle E:  3  E  D  C  - */
+                &kp N3     &kp E      &kp D      &kp C      &none
+                /* SW3  ring   W:  2  W  S  X  - */
+                &kp N2     &kp W      &kp S      &kp X      &none
+                /* SW4  pinky  Q:  1  Q  A  Z  - */
+                &kp N1     &kp Q      &kp A      &kp Z      &none
+
+                /* SW10 index  U:  7  U  J  M  - */
+                &kp N7     &kp U      &mt LCTRL J &kp M     &none
+                /* SW9  middle I:  8  I  K  ,  - */
+                &kp N8     &kp I      &mt LSHIFT K &kp COMMA &none
+                /* SW8  ring   O:  9  O  L  .  - */
+                &kp N9     &kp O      &mt LALT L &kp DOT   &none
+                /* SW7  pinky  P:  0  P  ;  /  - */
+                &kp N0     &kp P      &kp SEMI   &kp SLASH  &none
+
+                /* SW11..SW14 thumbs */
+                &kp SPACE  &kp BSPC   &kp ENTER  &mo 1
+            >;
+        };
+
+        /* Layer 1 — function / nav (hold thumb mo) */
+        layer_1 {
+            bindings = <
+                /* SW1..SW4 */
+                &kp F4     &kp F5     &kp F6     &kp F12    &none
+                &kp F3     &kp F4     &kp F5     &kp F11    &none
+                &kp F2     &kp F3     &kp F4     &kp F10    &none
+                &kp F1     &kp F2     &kp F3     &kp F9     &none
+
+                /* SW10..SW7 */
+                &kp HOME   &kp LEFT   &kp DOWN   &kp END    &none
+                &kp PG_DN  &none      &kp UP     &kp PG_UP  &none
+                &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT &none
+                &kp ESC    &kp C_MUTE &kp C_PP   &kp PSCRN  &none
+
+                &kp SPACE  &kp DEL    &kp TAB    &trans
             >;
         };
     };
