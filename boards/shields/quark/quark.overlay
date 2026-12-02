@@ -1,0 +1,91 @@
+/*
+ * quark.overlay - the keyboard itself: one nice!nano, BLE peripheral.
+ */
+
+#include "quark.dtsi"
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/nrf-pinctrl.h>
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &physical_layout0;
+    };
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+
+        /* schematic row1..row6 */
+        row-gpios
+            = <&gpio0 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* row1 - U2 pin 14 */
+            , <&gpio1 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* row2 - U2 pin 15 */
+            , <&gpio1 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* row3 - U2 pin 16 */
+            , <&gpio1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* row4 - U2 pin 17 */
+            , <&gpio0 2  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* row5 - U2 pin 18 */
+            , <&gpio0 29 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* row6 - U2 pin 19 */
+            ;
+
+        /* schematic col_01..col_04, col_07..col_10 */
+        col-gpios
+            = <&gpio0 22 GPIO_ACTIVE_HIGH> /* col_01 - U2 pin 7  */
+            , <&gpio0 20 GPIO_ACTIVE_HIGH> /* col_02 - U2 pin 6  */
+            , <&gpio0 17 GPIO_ACTIVE_HIGH> /* col_03 - U2 pin 5  */
+            , <&gpio0 8  GPIO_ACTIVE_HIGH> /* col_04 - U2 pin 2  */
+            , <&gpio1 4  GPIO_ACTIVE_HIGH> /* col_07 - U2 pin 11 */
+            , <&gpio0 11 GPIO_ACTIVE_HIGH> /* col_08 - U2 pin 10 */
+            , <&gpio1 0  GPIO_ACTIVE_HIGH> /* col_09 - U2 pin 9  */
+            , <&gpio0 24 GPIO_ACTIVE_HIGH> /* col_10 - U2 pin 8  */
+            ;
+    };
+};
+
+/* PMW3389 trackball (U3) on spi1. */
+&pinctrl {
+    spi1_default: spi1_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 1, 1)>,  /* SCK1  - U3 pin 10 */
+                    <NRF_PSEL(SPIM_MOSI, 1, 7)>, /* MOSI1 - U3 pin 11 */
+                    <NRF_PSEL(SPIM_MISO, 1, 2)>; /* MISO1 - U3 pin 12 */
+        };
+    };
+
+    spi1_sleep: spi1_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 1, 1)>,
+                    <NRF_PSEL(SPIM_MOSI, 1, 7)>,
+                    <NRF_PSEL(SPIM_MISO, 1, 2)>;
+            low-power-enable;
+        };
+    };
+};
+
+&spi1 {
+    status = "okay";
+    compatible = "nordic,nrf-spim";
+    pinctrl-0 = <&spi1_default>;
+    pinctrl-1 = <&spi1_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    /* nCS - U3 pin 13 */
+    cs-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+
+    trackball: trackball@0 {
+        status = "okay";
+        compatible = "pixart,pmw3360";
+        reg = <0>;
+        spi-max-frequency = <2000000>;
+
+        /* MOTION - U3 pin 9 */
+        irq-gpios = <&gpio1 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+
+        /* 800 = slower and more precise, 1200 = faster */
+        cpi = <800>;
+    };
+};
+
+&trackball_split {
+    device = <&trackball>;
+};

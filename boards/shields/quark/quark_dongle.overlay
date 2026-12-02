@@ -1,0 +1,26 @@
+/*
+ * quark_dongle.overlay - the "master" USB dongle: one nice!nano acting as
+ * BLE central, plugged into the PC with a cable.
+ */
+
+#include "quark.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+        zmk,physical-layout = &physical_layout0;
+    };
+
+    /* The dongle has no matrix of its own, key events arrive over the split link. */
+    mock_kscan: mock_kscan_0 {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};
+
+/* Trackball events forwarded by the keyboard half. */
+&trackball_listener {
+    status = "okay";
+};

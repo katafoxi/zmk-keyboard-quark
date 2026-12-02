@@ -1,0 +1,46 @@
+/*
+ * quark - minimal placeholder keymap.
+ *
+ * There is no "real" layout yet: this file only exists so that the firmware
+ * builds and so that every matrix cell can be verified.
+ *
+ * Key order comes from the transform in boards/shields/quark/quark.dtsi and is
+ * switch-major: each group of 5 bindings below is one five-position switch
+ * (positions 1..5 = schematic rows 1..5), the last line is the four push
+ * buttons (SW11..SW14, schematic row 6). See README.md for the full table.
+ *
+ * Every position has a distinct keycode, so pressing a switch position tells
+ * you exactly which matrix cell fired.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/*
+ * Trackball: raw PMW3389 movement forwarded from the keyboard half,
+ * consumed by the dongle and turned into pointer movement.
+ * Add `&msc` to the list (or a layer-aware processor) when you want scrolling.
+ */
+&trackball_listener {
+    input-processors = <&mmv>;
+};
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        layer_0 {
+            bindings = <
+                &kp A      &kp B      &kp C      &kp D      &kp E      /* SW1  */
+                &kp F      &kp G      &kp H      &kp I      &kp J      /* SW2  */
+                &kp K      &kp L      &kp M      &kp N      &kp O      /* SW3  */
+                &kp P      &kp Q      &kp R      &kp S      &kp T      /* SW4  */
+                &kp U      &kp V      &kp W      &kp X      &kp Y      /* SW10 */
+                &kp Z      &kp N1     &kp N2     &kp N3     &kp N4     /* SW9  */
+                &kp N5     &kp N6     &kp N7     &kp N8     &kp N9     /* SW8  */
+                &kp N0     &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT   /* SW7  */
+                &kp SPACE  &kp ENTER  &kp BSPC   &kp TAB                /* SW11..SW14 */
+            >;
+        };
+    };
+};

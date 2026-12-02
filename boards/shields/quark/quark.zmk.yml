@@ -1,0 +1,14 @@
+file_format: "1"
+id: quark
+name: quark
+type: shield
+url: https://github.com/katafoxi/zmk-keyboard-lark
+requires:
+  - pro_micro
+exposes:
+  - GPIO
+features:
+  - keys
+  - pointer
+siblings:
+  - quark_dongle

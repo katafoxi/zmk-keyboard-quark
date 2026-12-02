@@ -1,0 +1,39 @@
+if SHIELD_QUARK || SHIELD_QUARK_DONGLE
+
+    # Max 16 characters in keyboard name
+    config ZMK_KEYBOARD_NAME
+        default "quark"
+
+    config ZMK_SPLIT
+        default y
+
+endif
+
+if SHIELD_QUARK
+
+    # The keyboard half is always the BLE peripheral.
+    config ZMK_SPLIT_ROLE_CENTRAL
+        default n
+
+endif
+
+if SHIELD_QUARK_DONGLE
+
+    config ZMK_SPLIT_ROLE_CENTRAL
+        default y
+
+    # One peripheral: the keyboard half.
+    config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
+        default 1
+
+    config ZMK_USB
+        default y
+
+    # ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS + 5 BT profiles
+    config BT_MAX_CONN
+        default 6
+
+    config BT_MAX_PAIRED
+        default 6
+
+endif
