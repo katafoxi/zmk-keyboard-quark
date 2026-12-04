@@ -57,7 +57,7 @@
 / {
     behaviors {
         /* Side-column hold: tap = letter/number, hold = missing edge key.
-         * Named hsk — &hsk is already sticky-key in ZMK. */
+         * Named hsk — &sk is already sticky-key in ZMK. */
         hsk: hold_side_key {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
