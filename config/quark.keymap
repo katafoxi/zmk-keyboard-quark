@@ -112,17 +112,17 @@
         /* Layer 0 — base */
         layer_0 {
             bindings = <
-                &kp N4     &kp R      &kp F      &kp V      &none
-                &kp N3     &kp E      &kp D      &kp C      &none
-                &kp N2     &kp W      &kp S      &kp X      &none
-                &kp N1     &kp Q      &kp A      &kp Z      &none
+                &kp N4      &kp R         &kp F         &kp V       &none
+                &kp N3      &kp E         &kp D         &kp C       &none
+                &kp N2      &kp W         &kp S         &kp X       &none
+                &kp N1      &kp Q         &kp A         &kp Z       &none
 
-                &kp N7     &kp U      &mt LCTRL J &kp M     &none
-                &kp N8     &kp I      &mt LSHIFT K &kp COMMA &none
-                &kp N9     &kp O      &mt LALT L &kp DOT   &none
-                &kp N0     &kp P      &kp SEMI   &kp SLASH  &none
+                &kp N7      &kp U         &mt LCTRL J   &kp M       &none
+                &kp N8      &kp I         &mt LSHIFT K  &kp COMMA   &none
+                &kp N9      &kp O         &mt LALT L    &kp DOT     &none
+                &kp N0      &kp P         &kp SEMI      &kp SLASH   &none
 
-                &kp LCTRL  &kp LSHIFT   &kp mo 1  &LALT
+                &kp LCTRL   &kp LSHIFT    &kp mo 1      &LALT
             >;
         };
 
@@ -130,18 +130,18 @@
         layer_1 {
             bindings = <
                 /* SW1..SW4 */
-                &kp F4     &kp F5     &kp F6     &kp F12    &none
-                &kp F3     &kp F4     &kp F5     &kp F11    &none
-                &kp F2     &kp F3     &kp F4     &kp F10    &none
-                &kp F1     &kp F2     &kp F3     &kp F9     &none
+                &kp F4      &kp F5        &kp F6        &kp F12     &none
+                &kp F3      &kp F4        &kp F5        &kp F11     &none
+                &kp F2      &kp F3        &kp F4        &kp F10     &none
+                &kp F1      &kp F2        &kp F3        &kp F9      &none
 
                 /* SW10..SW7 */
-                &kp HOME   &kp LEFT   &kp DOWN   &kp END    &none
-                &kp PG_DN  &none      &kp UP     &kp PG_UP  &none
-                &kp C_PREV &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT &none
-                &kp ESC    &kp C_MUTE &kp C_PP   &kp PSCRN  &none
+                &kp HOME    &kp LEFT      &kp DOWN      &kp END     &none
+                &kp PG_DN   &none         &kp UP        &kp PG_UP   &none
+                &kp C_PREV  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT  &none
+                &kp ESC     &kp C_MUTE    &kp C_PP      &kp PSCRN   &none
 
-                &kp SPACE  &kp DEL    &kp TAB    &trans
+                &kp SPACE   &kp DEL       &kp TAB       &trans
             >;
         };
     };
