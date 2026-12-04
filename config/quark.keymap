@@ -53,7 +53,7 @@
 
         /* —— left inner column TGB + 5 —— */
         combo_n5 {
-            key-positions = <5 0>; /* 3+4 */
+            key-positions = <5 0>; /* 3+4*/
             bindings = <&kp N5>;
         };
         combo_t {
@@ -112,26 +112,17 @@
         /* Layer 0 — base */
         layer_0 {
             bindings = <
-                /* SW1  index  R:  4  R  F  V  - */
                 &kp N4     &kp R      &kp F      &kp V      &none
-                /* SW2  middle E:  3  E  D  C  - */
                 &kp N3     &kp E      &kp D      &kp C      &none
-                /* SW3  ring   W:  2  W  S  X  - */
                 &kp N2     &kp W      &kp S      &kp X      &none
-                /* SW4  pinky  Q:  1  Q  A  Z  - */
                 &kp N1     &kp Q      &kp A      &kp Z      &none
 
-                /* SW10 index  U:  7  U  J  M  - */
                 &kp N7     &kp U      &mt LCTRL J &kp M     &none
-                /* SW9  middle I:  8  I  K  ,  - */
                 &kp N8     &kp I      &mt LSHIFT K &kp COMMA &none
-                /* SW8  ring   O:  9  O  L  .  - */
                 &kp N9     &kp O      &mt LALT L &kp DOT   &none
-                /* SW7  pinky  P:  0  P  ;  /  - */
                 &kp N0     &kp P      &kp SEMI   &kp SLASH  &none
 
-                /* SW11..SW14 thumbs */
-                &kp SPACE  &kp BSPC   &kp ENTER  &mo 1
+                &kp LCTRL  &kp LSHIFT   &kp mo 1  &LALT
             >;
         };
 
