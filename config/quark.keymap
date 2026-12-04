@@ -1,18 +1,14 @@
 /*
- * quark keymap — QWERTY on 4 columns/hand, missing cols via combos (lark-inspired).
+ * quark keymap — classic row-major QWERTY (4 cols/hand, lark combos for the rest).
  *
- * Physical columns (pinky → index), each 5-way switch uses 4 directions:
- *   pos0 number | pos1 Q-row | pos2 home | pos3 Z-row | pos4 unused
+ * Bindings follow the transform in quark.dtsi: left→right, top→bottom.
+ * Each 5-way contributes one key per letter row; 5th direction is &none.
  *
- * Left switches:  SW4 SW3 SW2 SW1  (keys 15-19, 10-14, 5-9, 0-4)
- * Right switches: SW10 SW9 SW8 SW7 (keys 20-24, 25-29, 30-34, 35-39)
- * Thumbs:         SW11..SW14       (keys 40-43)
- *
- * Combos (lark reference):
+ * Combos:
  *   ESC=1+2  `=Q+W  Win=A+S  Tab=Z+X
  *   5=3+4    T=E+R  G=D+F    B=C+V
- *   Right mirror: 6=7+8  Y=U+I  H=J+K  N=M+,
- *                 Del=9+0  '=O+P  App=L+;  \=.+/
+ *   6=7+8    Y=U+I  H=J+K    N=M+,
+ *   Del=9+0  '=O+P  App=L+;  \=.+/
  */
 
 #include <behaviors.dtsi>
@@ -33,75 +29,75 @@
         compatible = "zmk,combos";
         timeout-ms = <60>;
 
-        /* —— left outer column (lark ESC/`/Win/Tab) —— */
+        /* —— left outer (1 Q A Z + 2 W S X) —— */
         combo_esc {
-            key-positions = <15 10>; /* 1+2 */
+            key-positions = <0 1>; /* 1+2 */
             bindings = <&kp ESC>;
         };
         combo_grave {
-            key-positions = <16 11>; /* Q+W */
+            key-positions = <8 9>; /* Q+W */
             bindings = <&kp GRAVE>;
         };
         combo_lwin {
-            key-positions = <17 12>; /* A+S */
+            key-positions = <16 17>; /* A+S */
             bindings = <&kp LWIN>;
         };
         combo_tab {
-            key-positions = <18 13>; /* Z+X */
+            key-positions = <24 25>; /* Z+X */
             bindings = <&kp TAB>;
         };
 
-        /* —— left inner column TGB + 5 —— */
+        /* —— left inner (3 E D C + 4 R F V) —— */
         combo_n5 {
-            key-positions = <5 0>; /* 3+4*/
+            key-positions = <2 3>; /* 3+4 */
             bindings = <&kp N5>;
         };
         combo_t {
-            key-positions = <6 1>; /* E+R */
+            key-positions = <10 11>; /* E+R */
             bindings = <&kp T>;
         };
         combo_g {
-            key-positions = <7 2>; /* D+F */
+            key-positions = <18 19>; /* D+F */
             bindings = <&kp G>;
         };
         combo_b {
-            key-positions = <8 3>; /* C+V */
+            key-positions = <26 27>; /* C+V */
             bindings = <&kp B>;
         };
 
-        /* —— right inner column YHN + 6 —— */
+        /* —— right inner (7 U J M + 8 I K ,) —— */
         combo_n6 {
-            key-positions = <20 25>; /* 7+8 */
+            key-positions = <4 5>; /* 7+8 */
             bindings = <&kp N6>;
         };
         combo_y {
-            key-positions = <21 26>; /* U+I */
+            key-positions = <12 13>; /* U+I */
             bindings = <&kp Y>;
         };
         combo_h {
-            key-positions = <22 27>; /* J+K */
+            key-positions = <20 21>; /* J+K */
             bindings = <&kp H>;
         };
         combo_n {
-            key-positions = <23 28>; /* M+, */
+            key-positions = <28 29>; /* M+, */
             bindings = <&kp N>;
         };
 
-        /* —— right outer column (lark edge) —— */
+        /* —— right outer (9 O L . + 0 P ; /) —— */
         combo_del {
-            key-positions = <30 35>; /* 9+0 */
+            key-positions = <6 7>; /* 9+0 */
             bindings = <&kp DEL>;
         };
         combo_sqt {
-            key-positions = <31 36>; /* O+P */
+            key-positions = <14 15>; /* O+P */
             bindings = <&kp SQT>;
         };
         combo_app {
-            key-positions = <32 37>; /* L+; */
+            key-positions = <22 23>; /* L+; */
             bindings = <&kp K_APP>;
         };
         combo_bslh {
-            key-positions = <33 38>; /* .+ / */
+            key-positions = <30 31>; /* .+ / */
             bindings = <&kp BSLH>;
         };
     };
@@ -112,36 +108,24 @@
         /* Layer 0 — base */
         layer_0 {
             bindings = <
-                &kp N4      &kp R         &kp F         &kp V       &none
-                &kp N3      &kp E         &kp D         &kp C       &none
-                &kp N2      &kp W         &kp S         &kp X       &none
-                &kp N1      &kp Q         &kp A         &kp Z       &none
-
-                &kp N7      &kp U         &mt LCTRL J   &kp M       &none
-                &kp N8      &kp I         &mt LSHIFT K  &kp COMMA   &none
-                &kp N9      &kp O         &mt LALT L    &kp DOT     &none
-                &kp N0      &kp P         &kp SEMI      &kp SLASH   &none
-
-                &kp LCTRL   &kp LSHIFT    &kp mo 1      &LALT
+                &kp N1     &kp N2     &kp N3     &kp N4     &kp N7      &kp N8       &kp N9      &kp N0
+                &kp Q      &kp W      &kp E      &kp R      &kp U       &kp I        &kp O       &kp P
+                &kp A      &kp S      &kp D      &kp F      &mt LCTRL J &mt LSHIFT K &mt LALT L  &kp SEMI
+                &kp Z      &kp X      &kp C      &kp V      &kp M       &kp COMMA    &kp DOT     &kp SLASH
+                &none      &none      &none      &none      &none       &none        &none       &none
+                &kp LCTRL  &kp LSHIFT &mo 1      &kp LALT
             >;
         };
 
         /* Layer 1 — function / nav (hold thumb mo) */
         layer_1 {
             bindings = <
-                /* SW1..SW4 */
-                &kp F4      &kp F5        &kp F6        &kp F12     &none
-                &kp F3      &kp F4        &kp F5        &kp F11     &none
-                &kp F2      &kp F3        &kp F4        &kp F10     &none
-                &kp F1      &kp F2        &kp F3        &kp F9      &none
-
-                /* SW10..SW7 */
-                &kp HOME    &kp LEFT      &kp DOWN      &kp END     &none
-                &kp PG_DN   &none         &kp UP        &kp PG_UP   &none
-                &kp C_PREV  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT  &none
-                &kp ESC     &kp C_MUTE    &kp C_PP      &kp PSCRN   &none
-
-                &kp SPACE   &kp DEL       &kp TAB       &trans
+                &kp F1     &kp F2     &kp F3     &kp F4     &kp HOME    &kp PG_DN    &kp C_PREV  &kp ESC
+                &kp F2     &kp F3     &kp F4     &kp F5     &kp LEFT    &none        &kp C_VOL_DN &kp C_MUTE
+                &kp F3     &kp F4     &kp F5     &kp F6     &kp DOWN    &kp UP       &kp C_VOL_UP &kp C_PP
+                &kp F9     &kp F10    &kp F11    &kp F12    &kp END     &kp PG_UP    &kp C_NEXT  &kp PSCRN
+                &none      &none      &none      &none      &none       &none        &none       &none
+                &kp SPACE  &kp DEL    &kp TAB    &trans
             >;
         };
     };
