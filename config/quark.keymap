@@ -7,11 +7,11 @@
  *   A S D F | J K L ;
  *   Z X C V | M [ ] ,
  *
- * Missing lark edge columns via combos (layers = <0> on base):
- *   left outer  1+2 / Q+W / A+S / Z+X  → Esc ` WinTab
- *   left inner  3+4 / E+R / D+F / C+V  → 5 T G B  (mt as in lark)
- *   right inner 7+8 / U+I / J+K / M+[ → 6 Y H N  (mt as in lark)
- *   right outer 9+0 / O+P / L+; / ]+,  → - - ' .
+ * Missing lark edge columns via hold (&sk = hold-tap), not 2-key combos:
+ *   hold outer left  (1 Q A Z) → Esc ` Win Tab
+ *   hold inner left  (4 R F V) → 5 T G B
+ *   hold inner right (7 U J M) → 6 Y H N
+ *   hold outer right (0 P ; ,) → - - ' .
  *
  * Thumbs (4 keys): Ctrl | mo1 | Shift | Alt
  *
@@ -55,169 +55,14 @@
 };
 
 / {
-    combos {
-        compatible = "zmk,combos";
-        timeout-ms = <250>;
-
-        /* —— layer 0: left outer (lark ESC/`/Win/Tab) —— */
-        combo_esc {
-            layers = <0>;
-            key-positions = <0 1>;
-            bindings = <&kp ESC>;
-        };
-        combo_grave {
-            layers = <0>;
-            key-positions = <8 9>;
-            bindings = <&kp GRAVE>;
-        };
-        combo_lwin {
-            layers = <0>;
-            key-positions = <16 17>;
-            bindings = <&mt LWIN ENTER>;
-        };
-        combo_tab {
-            layers = <0>;
-            key-positions = <24 25>;
-            bindings = <&kp TAB>;
-        };
-
-        /* —— layer 0: left inner (lark 5/T/G/B) —— */
-        combo_n5 {
-            layers = <0>;
-            key-positions = <2 3>;
-            bindings = <&mt N0 N5>;
-        };
-        combo_t {
-            layers = <0>;
-            key-positions = <10 11>;
-            bindings = <&mt N9 T>;
-        };
-        combo_g {
-            layers = <0>;
-            key-positions = <18 19>;
-            bindings = <&mt N4 G>;
-        };
-        combo_b {
-            layers = <0>;
-            key-positions = <26 27>;
-            bindings = <&mt N5 B>;
-        };
-
-        /* —— layer 0: right inner (lark 6/Y/H/N) —— */
-        combo_n6 {
-            layers = <0>;
-            key-positions = <4 5>;
-            bindings = <&mt LS(N0) N6>;
-        };
-        combo_y {
-            layers = <0>;
-            key-positions = <12 13>;
-            bindings = <&mt LS(N9) Y>;
-        };
-        combo_h {
-            layers = <0>;
-            key-positions = <20 21>;
-            bindings = <&mt LS(N4) H>;
-        };
-        combo_n {
-            layers = <0>;
-            key-positions = <28 29>;
-            bindings = <&mt LS(N5) N>;
-        };
-
-        /* —— layer 0: right outer (lark -/-/'/.) —— */
-        combo_minus_num {
-            layers = <0>;
-            key-positions = <6 7>;
-            bindings = <&kp MINUS>;
-        };
-        combo_minus_q {
-            layers = <0>;
-            key-positions = <14 15>;
-            bindings = <&kp MINUS>;
-        };
-        combo_sqt {
-            layers = <0>;
-            key-positions = <22 23>;
-            bindings = <&kp SQT>;
-        };
-        combo_dot {
-            layers = <0>;
-            key-positions = <30 31>;
-            bindings = <&kp DOT>;
-        };
-
-        /* —— layer 1: left outer (PSCRN / UP / DOWN / \\) —— */
-        combo_l1_pscrn {
-            layers = <1>;
-            key-positions = <0 1>;
-            bindings = <&kp PSCRN>;
-        };
-        combo_l1_up {
-            layers = <1>;
-            key-positions = <8 9>;
-            bindings = <&kp UP>;
-        };
-        combo_l1_down {
-            layers = <1>;
-            key-positions = <16 17>;
-            bindings = <&kp DOWN>;
-        };
-        combo_l1_bslh {
-            layers = <1>;
-            key-positions = <24 25>;
-            bindings = <&kp BSLH>;
-        };
-
-        /* —— layer 1: left inner (0 / KP- / KP+ / ,) —— */
-        combo_l1_n0 {
-            layers = <1>;
-            key-positions = <2 3>;
-            bindings = <&kp N0>;
-        };
-        combo_l1_kp_minus {
-            layers = <1>;
-            key-positions = <10 11>;
-            bindings = <&kp KP_MINUS>;
-        };
-        combo_l1_kp_plus {
-            layers = <1>;
-            key-positions = <18 19>;
-            bindings = <&kp KP_PLUS>;
-        };
-        combo_l1_comma {
-            layers = <1>;
-            key-positions = <26 27>;
-            bindings = <&kp COMMA>;
-        };
-
-        /* —— layer 1: right inner (HOME / LEFT / BSPC) —— */
-        combo_l1_home {
-            layers = <1>;
-            key-positions = <12 13>;
-            bindings = <&kp HOME>;
-        };
-        combo_l1_left {
-            layers = <1>;
-            key-positions = <20 21>;
-            bindings = <&kp LEFT>;
-        };
-        combo_l1_bspc {
-            layers = <1>;
-            key-positions = <28 29>;
-            bindings = <&kp BSPC>;
-        };
-
-        /* —— layer 1: right outer (PAUSE / SLASH) —— */
-        combo_l1_pause {
-            layers = <1>;
-            key-positions = <14 15>;
-            bindings = <&kp PAUSE_BREAK>;
-        };
-        combo_l1_slash {
-            layers = <1>;
-            key-positions = <30 31>;
-            bindings = <&kp SLASH>;
+    behaviors {
+        /* Side-column hold: tap = letter/number, hold = missing edge key */
+        sk: side_key {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <250>;
+            bindings = <&kp>, <&kp>;
         };
     };
 
@@ -227,24 +72,24 @@
         /* Layer 0 — base (lark rows: numbers / Q / home / Z) */
         layer_0 {
             bindings = <
-                &kp N1          &kp N2      &kp N3      &kp N4           &kp N7          &kp N8         &kp N9        &kp N0
-                &kp Q           &kp W       &kp E       &kp R            &kp U           &kp I          &kp O         &kp P
-                &kp A           &kp S       &kp D       &kp F            &mt LCTRL J     &mt LSHIFT K   &mt LALT L    &kp SEMI
-                &kp Z           &kp X       &kp C       &kp V            &kp M           &mt RALT LBKT  &kp RBKT      &kp COMMA
+                &sk ESC N1      &kp N2      &kp N3      &sk N5 N4        &sk N6 N7       &kp N8         &kp N9        &sk MINUS N0
+                &sk GRAVE Q     &kp W       &kp E       &sk T R          &sk Y U         &kp I          &kp O         &sk MINUS P
+                &sk LWIN A      &kp S       &kp D       &sk G F          &sk H J         &mt LSHIFT K   &mt LALT L    &sk SQT SEMI
+                &sk TAB Z       &kp X       &kp C       &sk B V          &sk N M         &mt RALT LBKT  &kp RBKT      &sk DOT COMMA
                 &none           &none       &none       &none            &none           &none          &none         &none
                 &kp LCTRL       &mo 1       &kp LSHIFT  &kp LALT
             >;
         };
 
-        /* Layer 1 — numpad / nav (lark layer_1, 4+4 cols) */
+        /* Layer 1 — numpad / nav (hold edges for lark side columns) */
         layer_1 {
             bindings = <
-                &kp N6          &kp N7      &kp N8      &kp N9           &trans          &trans         &trans        &trans
-                &kp KP_DIVIDE   &kp KP_N7   &kp KP_N8   &kp KP_N9        &kp PG_DN       &kp PG_UP      &kp END       &kp PAUSE_BREAK
-                &kp KP_MULTIPLY &kp KP_N4   &kp KP_N5   &kp KP_N6        &kp DOWN        &kp UP         &kp RIGHT     &trans
-                &kp KP_N0       &kp KP_N1   &kp KP_N2   &kp KP_N3        &kp ENTER       &kp BSLH       &kp DEL       &trans
-                &none           &none       &none       &none            &none           &none          &none         &none
-                &trans          &trans      &kp VD      &kp VU
+                &sk PSCRN N6       &kp N7      &kp N8      &sk N0 N9           &trans          &trans         &trans        &trans
+                &sk UP KP_DIVIDE   &kp KP_N7   &kp KP_N8   &sk KP_MINUS KP_N9  &sk HOME PG_DN  &kp PG_UP      &kp END       &kp PAUSE_BREAK
+                &sk DOWN KP_MULTIPLY &kp KP_N4 &kp KP_N5   &sk KP_PLUS KP_N6   &sk LEFT DOWN   &kp UP         &kp RIGHT     &trans
+                &sk BSLH KP_N0     &kp KP_N1   &kp KP_N2   &sk COMMA KP_N3     &sk BSPC ENTER  &kp BSLH       &sk SLASH DEL &trans
+                &none              &none       &none       &none               &none           &none          &none         &none
+                &trans             &trans      &kp VD      &kp VU
             >;
         };
 
